@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ἱστορία TCG · Le jeu de cartes historiques connecté</title>
+<meta name="description" content="Un jeu de cartes à collectionner à l'effigie des grandes figures de l'Histoire, dont les cartes rares prouvent leur authenticité grâce à une puce. Projet de fin d'études Epitech.">
+<meta property="og:title" content="ἱστορία TCG">
+<meta property="og:description" content="Chaque carte a une histoire. Prouvez la vôtre.">
+<meta property="og:image" content="assets/banner.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07080d; --bg2: #0c0f1b; --panel: #11152a; --panel2: #151a33;
+  --gold: #d4a64a; --gold2: #f3d58a; --text: #ece6d8; --muted: #9ea2b0;
+  --red: #e0675d; --line: rgba(212, 166, 74, .22);
+  --serif: "EB Garamond", Georgia, serif; --caps: "Cinzel", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img, video { max-width: 100%; display: block; }
+a { color: var(--gold2); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+h2 { font-family: var(--serif); font-size: clamp(32px, 4.4vw, 50px); line-height: 1.12; color: var(--text); margin: 10px 0 18px; }
+h3 { font-family: var(--caps); font-size: 18px; letter-spacing: .06em; color: var(--gold2); }
+p { margin: 0 0 14px; }
+.lead { font-size: 19px; color: #d8d2c4; max-width: 720px; }
+.gold-text { background: linear-gradient(100deg, #f8e2a2, #c99c48 45%, #f3d58a 70%, #a8823a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* nav */
+nav { position: fixed; inset: 0 0 auto 0; z-index: 20; background: rgba(7, 8, 13, .72); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212, 166, 74, .12); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.brand img { width: 34px; height: 34px; }
+.brand span { font-family: var(--serif); font-weight: 600; font-size: 24px; }
+.brand small { font-family: var(--caps); font-size: 12px; letter-spacing: .3em; color: var(--gold); margin-left: 2px; }
+.links { display: flex; gap: 26px; align-items: center; }
+.links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.links a:hover { color: var(--gold2); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-gold { background: linear-gradient(100deg, #f3d58a, #c99c48); color: #15110a; box-shadow: 0 6px 30px rgba(212, 166, 74, .25); }
+.btn-ghost { border: 1px solid var(--line); color: var(--gold2); }
+.links .btn { padding: 9px 18px; color: #15110a; }
+
+/* hero */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 110px 0 70px; overflow: hidden;
+  background: radial-gradient(900px 600px at 72% 45%, rgba(212, 166, 74, .14), transparent 70%), radial-gradient(700px 500px at 10% 90%, rgba(60, 72, 120, .14), transparent 70%), var(--bg); }
+#embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+.hero h1 { font-family: var(--serif); font-size: clamp(64px, 10vw, 128px); line-height: .95; margin: 14px 0 6px; }
+.hero h1 .tcg { display: block; font-family: var(--caps); font-size: .32em; letter-spacing: .5em; color: var(--gold2); margin-top: 14px; }
+.tagline { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 30px); color: var(--text); margin: 18px 0 16px; }
+.hero p.lead { font-size: 18px; }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+.hero-art img { width: 100%; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .6)); animation: float 7s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+section { padding: 100px 0; border-top: 1px solid rgba(212, 166, 74, .08); }
+section.alt { background: var(--bg2); }
+
+/* teaser */
+.video-frame { margin-top: 30px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(212, 166, 74, .08); background: #000; aspect-ratio: 16 / 9; }
+.video-frame video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 36px 0 28px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; }
+.stat b { display: block; font-family: var(--caps); font-size: 40px; line-height: 1.1; margin-bottom: 8px; }
+.stat b.red { color: var(--red); }
+.stat span { color: var(--muted); font-size: 15px; line-height: 1.5; display: block; }
+.note { font-size: 14px; color: var(--muted); }
+
+/* method */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.card h3 { margin-bottom: 12px; }
+.card ol, .card ul { margin: 0; padding-left: 20px; color: #d8d2c4; }
+.card li { margin-bottom: 8px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--gold2); background: rgba(212, 166, 74, .06); }
+
+/* features */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+.feature { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; }
+.feature svg { width: 34px; height: 34px; stroke: var(--gold2); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
+.feature h3 { font-size: 15px; margin-bottom: 8px; }
+.feature p { color: var(--muted); font-size: 15px; margin: 0; }
+
+/* personas */
+.persona { display: flex; gap: 18px; align-items: flex-start; }
+.avatar { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-family: var(--caps); font-weight: 700; color: #15110a; background: linear-gradient(135deg, #f3d58a, #b8893c); }
+.tag { display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+
+/* roadmap */
+.road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+.step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+.step.now { border-color: var(--gold); box-shadow: 0 0 40px rgba(212, 166, 74, .12); }
+.step .when { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.step .badge { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 600; color: #15110a; background: var(--gold2); padding: 3px 10px; border-radius: 999px; }
+.step h3 { margin: 8px 0 10px; }
+.step p { color: var(--muted); font-size: 15px; margin: 0; }
+
+/* roles */
+.roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 36px 0 30px; }
+.role h3 { margin-bottom: 8px; }
+.role p { color: #d8d2c4; font-size: 16px; }
+.role .req { color: var(--muted); font-size: 14px; margin: 0; }
+
+/* team */
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+.member { text-align: center; padding: 32px 20px; }
+.member .avatar { width: 76px; height: 76px; font-size: 26px; margin: 0 auto 14px; }
+.member b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 600; }
+.member span { color: var(--muted); font-size: 15px; }
+
+/* final */
+.final { text-align: center; background: radial-gradient(700px 400px at 50% 40%, rgba(212, 166, 74, .14), transparent 70%), var(--bg); }
+.final img { width: 120px; margin: 0 auto 10px; }
+.final .tagline { margin-top: 6px; }
+
+footer { padding: 40px 0 50px; border-top: 1px solid rgba(212, 166, 74, .1); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+footer details { max-width: 640px; }
+footer summary { cursor: pointer; color: var(--gold2); }
+footer ul { padding-left: 18px; margin: 10px 0 0; }
+footer li { margin-bottom: 4px; }
+
+@media (max-width: 920px) {
+  .hero .wrap, .two, .road, .roles { grid-template-columns: 1fr; }
+  .hero-art { order: -1; max-width: 520px; margin: 0 auto; }
+  .stats, .features { grid-template-columns: repeat(2, 1fr); }
+  .team { grid-template-columns: 1fr; }
+  .links a:not(.btn) { display: none; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .stats, .features { grid-template-columns: 1fr; }
+  section { padding: 72px 0; }
+  .brand small { display: none; }
+  .persona { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-art img { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Retour en haut"><img src="assets/logo-icone.png" alt=""><span class="gold-text">ἱστορία</span><small>TCG</small></a>
+    <div class="links">
+      <a href="#probleme">Le problème</a>
+      <a href="#vision">La vision</a>
+      <a href="#feuille-de-route">Feuille de route</a>
+      <a class="btn btn-gold" href="#recrutement">On recrute</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Projet de fin d'études · Epitech</div>
+      <h1><span class="gold-text">ἱστορία</span><span class="tcg">TCG</span></h1>
+      <p class="tagline">Chaque carte a une histoire. Prouvez la vôtre.</p>
+      <p class="lead">Un jeu de cartes à collectionner à l'effigie des grandes figures de l'Histoire. Les cartes rares portent une puce impossible à cloner qui prouve leur authenticité et leur propriétaire. Et quand vous les visez avec votre téléphone, les personnages prennent vie.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#teaser">▶ Voir le teaser</a>
+        <a class="btn btn-ghost" href="#recrutement">Rejoindre l'équipe</a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="assets/cartes.png" alt="Trois cartes ἱστορία : Léonard de Vinci, Jeanne d'Arc et Napoléon"></div>
+  </div>
+</header>
+
+<section id="teaser">
+  <div class="wrap">
+    <div class="eyebrow">Le teaser</div>
+    <h2>Deux minutes pour comprendre</h2>
+    <div class="video-frame">
+      <video controls preload="metadata" poster="assets/banner.png">
+        <source src="assets/teaser.mp4" type="video/mp4" onerror="teaserMissing()">
+        Votre navigateur ne lit pas cette vidéo.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="probleme" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Le problème</div>
+    <h2>Échanger une carte, aujourd'hui, c'est un pari.</h2>
+    <p class="lead">Les cartes à collectionner vivent un boom en France, et une carte rare peut valoir des centaines, parfois des milliers d'euros. Pourtant, rien sur une carte physique ne prouve qu'elle est authentique, ni qu'elle appartient vraiment à celui qui la vend. Les acheteurs n'ont que des photos, des avis et la bonne foi du vendeur.</p>
+    <div class="stats">
+      <div class="stat"><b class="gold-text">+118 %</b><span>de ventes de cartes stratégiques en France, de janvier à juillet 2025</span></div>
+      <div class="stat"><b class="red">5 000 €</b><span>perdus par un collectionneur face à un vendeur affichant plus de 2 000 ventes</span></div>
+      <div class="stat"><b class="red">2 000 €</b><span>le prix de revente de coffrets dont le contenu avait été remplacé</span></div>
+      <div class="stat"><b class="red">80 000 €</b><span>de cartes volées dans une boutique en une nuit, en août 2026</span></div>
+    </div>
+    <p>Aujourd'hui, la seule preuve reconnue est la gradation par un organisme spécialisé. Elle est payante et lente, ne vaut le coup que pour les cartes chères, et ses boîtiers sont eux-mêmes contrefaits.</p>
+    <p class="note">Sources en bas de page.</p>
+  </div>
+</section>
+
+<section id="terrain">
+  <div class="wrap">
+    <div class="eyebrow">Notre démarche</div>
+    <h2>Laisser le terrain nous convaincre</h2>
+    <p class="lead">Avant d'écrire une ligne de code, nous allons à la rencontre des joueurs, des collectionneurs et des boutiques pour vérifier que le problème est réel, et pour changer de cap s'il ne l'est pas.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Ce que nous vérifions</h3>
+        <ol>
+          <li>Les joueurs craignent-ils vraiment les contrefaçons et les arnaques quand ils échangent ou revendent leurs cartes ?</li>
+          <li>Sont-ils prêts à commencer un nouveau jeu de cartes, et qu'est-ce qui les décide ?</li>
+          <li>Le suivi de collection et le jeu à distance sont-ils de vraies frustrations ?</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Qui nous rencontrons</h3>
+        <p>Des entretiens en boutique, en tournoi et en ligne, centrés sur ce que les gens ont réellement vécu plutôt que sur notre idée. Toutes les personnes rencontrées restent anonymes.</p>
+        <div class="pill-row">
+          <span class="pill">12 joueurs et collectionneurs</span>
+          <span class="pill">4 boutiques spécialisées</span>
+          <span class="pill">5 passionnés d'histoire</span>
+        </div>
+      </div>
+    </div>
+    <!-- Ajouter ici les enseignements des entretiens au fil de l'eau (sans aucune information identifiante). -->
+  </div>
+</section>
+
+<section id="vision" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">La vision</div>
+    <h2>Une carte physique qui porte sa propre preuve</h2>
+    <p class="lead">Les cartes rares contiennent une puce sécurisée. Une application la lit en un geste et relie chaque carte à son propriétaire. Autour, un vrai jeu : duels, réalité augmentée et grandes figures de l'Histoire.</p>
+    <div class="features">
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Scan d'authenticité</h3><p>Un scan suffit pour savoir si une carte est officielle.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Historique</h3><p>Chaque carte garde la trace de ses propriétaires successifs.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+        <h3>Échange sécurisé</h3><p>La propriété change de main au moment de l'échange, en face à face ou en ligne.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3l9-16z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <h3>Carte volée repérée</h3><p>Une carte signalée volée ne peut plus être transférée.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <h3>Réalité augmentée</h3><p>Visez votre carte, le personnage apparaît et s'anime.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l9-9M14 4h6v6L10 20H4v-6L14 4z"/></svg>
+        <h3>Duels</h3><p>À la même table avec l'appli comme arbitre, ou en ligne contre n'importe qui.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>
+        <h3>Alliances historiques</h3><p>Les personnages liés par l'Histoire se renforcent, comme Napoléon et Joséphine.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4V5zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6V5z"/></svg>
+        <h3>Collection et campagne</h3><p>Un classeur par catégories et un mode campagne qui fait rejouer l'Histoire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pour-qui">
+  <div class="wrap">
+    <div class="eyebrow">Pour qui</div>
+    <h2>Deux publics, une même passion de la collection</h2>
+    <div class="two">
+      <div class="card persona">
+        <div class="avatar" aria-hidden="true">J</div>
+        <div>
+          <span class="tag">Notre cible prioritaire</span>
+          <h3>Le joueur qui échange et revend</h3>
+          <p>Il joue en boutique, ouvre des boosters et échange ses doubles. Pour se protéger, il demande des photos, vérifie les avis, privilégie la main propre. Aucune de ces parades ne prouve qu'une carte est authentique.</p>
+        </div>
+      </div>
+      <div class="card persona">
+        <div class="avatar" aria-hidden="true">H</div>
+        <div>
+          <span class="tag">Notre deuxième cible</span>
+          <h3>Le passionné d'histoire</h3>
+          <p>Il dévore les vidéos de vulgarisation et visite les musées, mais les jeux qu'on lui propose sont soit trop légers, soit sans collection ni stratégie. ἱστορία lui offre les deux.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feuille-de-route" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Feuille de route</div>
+    <h2>Trois phases, quatre semestres</h2>
+    <div class="road">
+      <div class="step now">
+        <span class="badge">En cours</span>
+        <div class="when">Semestre 1</div>
+        <h3>Idéation</h3>
+        <p>Enquête de terrain, cadrage du problème, étude de faisabilité. Aucun code : on prouve d'abord que le besoin existe.</p>
+      </div>
+      <div class="step">
+        <div class="when">Semestre 2</div>
+        <h3>Cadrage</h3>
+        <p>Choix des technologies et de l'architecture en équipe, découpage du travail, premiers tests techniques.</p>
+      </div>
+      <div class="step">
+        <div class="when">Semestres 3 et 4</div>
+        <h3>Construction</h3>
+        <p>Développement de l'appli, de la plateforme d'échange et des premiers personnages, jusqu'à la mise en production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recrutement">
+  <div class="wrap">
+    <div class="eyebrow">On recrute</div>
+    <h2>Écrivez l'Histoire avec nous</h2>
+    <p class="lead">Nous cherchons quatre profils pour former une équipe de sept personnes. Aucune technologie n'est encore choisie : ce choix se fera avec vous. Nous préférons quelqu'un de motivé qui apprend vite à un profil qui coche toutes les cases.</p>
+    <div class="roles">
+      <div class="card role">
+        <h3>Mobile et réalité augmentée</h3>
+        <p>L'application au cœur du produit : scan des puces, reconnaissance des cartes à la caméra, personnages en réalité augmentée.</p>
+        <p class="req">Prérequis : avoir déjà développé une appli mobile, même petite.</p>
+      </div>
+      <div class="card role">
+        <h3>Technical artist 3D</h3>
+        <p>Modéliser, animer et faire tourner sur un téléphone les personnages qui sortent des cartes.</p>
+        <p class="req">Prérequis : pratiquer la 3D en projet perso, avec quelques réalisations à montrer.</p>
+      </div>
+      <div class="card role">
+        <h3>Gameplay et game design</h3>
+        <p>Les règles, l'équilibrage, les alliances historiques, le mode campagne et les duels en ligne.</p>
+        <p class="req">Prérequis : jouer à des jeux de cartes ou de stratégie et avoir déjà codé un jeu.</p>
+      </div>
+      <div class="card role">
+        <h3>UI/UX et front</h3>
+        <p>Des parcours limpides pour scanner, vérifier, échanger et signaler un vol, et le site d'échange.</p>
+        <p class="req">Prérequis : avoir déjà développé une interface web et aimer parler aux utilisateurs.</p>
+      </div>
+    </div>
+    <a class="btn btn-gold" data-repo-path="/tree/main/docs/recruitment/job-descriptions" href="#">Lire les fiches de poste complètes</a>
+  </div>
+</section>
+
+<section id="equipe" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">L'équipe</div>
+    <h2>Les fondateurs</h2>
+    <div class="team">
+      <div class="card member"><div class="avatar" aria-hidden="true">M</div><b>Maxence</b><span>Co-fondateur</span></div>
+      <div class="card member"><div class="avatar" aria-hidden="true">P</div><b>Pierre</b><span>Co-fondateur</span></div>
+      <div class="card member"><div class="avatar" aria-hidden="true">E</div><b>Ethan</b><span>Co-fondateur</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="assets/logo-icone.png" alt="">
+    <h2><span class="gold-text">ἱστορία</span> TCG</h2>
+    <p class="tagline">Chaque carte a une histoire. Prouvez la vôtre.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn btn-gold" href="#recrutement">Rejoindre l'équipe</a>
+      <a class="btn btn-ghost" data-repo-path="" href="#">Voir le dépôt</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>ἱστορία TCG · Projet de fin d'études Epitech · Phase d'idéation</div>
+    <details>
+      <summary>Sources</summary>
+      <ul>
+        <li><a href="https://www.yoganoel.com/blog/chiffres-marche-du-jouet-3/barometre-janvier-juillet-2025-134">Baromètre Circana, janvier à juillet 2025</a></li>
+        <li><a href="https://stephanelarue.com/arnaques-aux-cartes-pokemon-le-phenomene-descroquerie-qui-prend-de-lampleur-dans-lunivers-des-collectionneurs/">Arnaques aux cartes Pokémon, juin 2025</a></li>
+        <li><a href="https://www.brut.media/fr/articles/france/justice-faits-divers/vol-de-80-000-euros-de-cartes-de-collection-pokemon-dans-un-magasin-en-isere">Vol de 80 000 euros de cartes en Isère, Brut, août 2026</a></li>
+        <li><a href="https://www.cardsnpacks.com/blog/acheter-cartes-pokemon-gradees-france/">Cartes gradées et faux boîtiers, Cards'n Packs</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<script>
+/* Adresse du dépôt GitHub : à renseigner une fois le dépôt créé. */
+const REPO_URL = "https://github.com/EthanLedouble/ESP";
+
+/* Tant que teaser.mp4 n'est pas en ligne, on affiche la bannière à la place de la vidéo. */
+function teaserMissing() {
+  const f = document.querySelector('.video-frame');
+  f.innerHTML = '<img src="assets/banner.png" alt="ἱστορία TCG" style="width:100%;height:100%;object-fit:contain"><p style="position:absolute;bottom:14px;left:0;right:0;text-align:center;margin:0;color:#9ea2b0;font-size:15px">Le teaser arrive très bientôt sur cette page.</p>';
+  f.style.position = 'relative';
+}
+
+document.querySelectorAll('[data-repo-path]').forEach(a => { a.href = REPO_URL + a.dataset.repoPath; });
+
+/* Braises animées dans le haut de page */
+(() => {
+  const cv = document.getElementById('embers');
+  const ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, parts = [];
+  const resize = () => {
+    const r = devicePixelRatio || 1;
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * r; cv.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    parts = Array.from({ length: Math.round(w * h / 22000) }, () => ({ x: Math.random() * w, y: Math.random() * h, s: .6 + Math.random() * 2.2, v: 10 + Math.random() * 35, p: Math.random() * 6.3 }));
+  };
+  const draw = t => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const e of parts) {
+      const y = ((e.y - t * e.v / 1000) % (h + 20) + h + 20) % (h + 20) - 10;
+      const x = e.x + Math.sin(t / 1300 + e.p) * 16;
+      const a = .35 + .35 * Math.sin(t / 400 + e.p * 3);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, e.s * 4);
+      g.addColorStop(0, `rgba(255,205,120,${a})`); g.addColorStop(1, 'rgba(255,205,120,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, e.s * 4, 0, 6.283); ctx.fill();
+    }
+    if (!still) requestAnimationFrame(draw);
+  };
+  resize(); addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
