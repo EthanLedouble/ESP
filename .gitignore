@@ -1,0 +1,8 @@
+# Coordonnées et consentements des personnes interrogées : jamais dans le dépôt
+hors-depot/
+consentements/
+contacts*
+
+# Système
+.DS_Store
+Thumbs.db
