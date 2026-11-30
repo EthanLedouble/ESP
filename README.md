@@ -24,7 +24,7 @@ Projet de fin d'études Epitech, actuellement en **phase 1 : idéation**.
 │       └── job-descriptions/ # Fiches de poste pour le Mercato
 ├── assets/
 │   ├── branding/             # logo.png, banner.png, logo-icone.png
-│   └── teaser.md             # Lien vers la vidéo teaser
+│   └── teaser.mp4            # Vidéo teaser (1 min 56)
 └── presentations/            # pitch-t7.pdf, support de soutenance
 ```
 
