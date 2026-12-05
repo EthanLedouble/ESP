@@ -1,7 +1,8 @@
 # Coordonnées et consentements des personnes interrogées : jamais dans le dépôt
 hors-depot/
-consentements/
-contacts*
+*[Cc]onsentement*
+*[Cc]ontact*
+*[Cc]oordonn*
 
 # Système
 .DS_Store

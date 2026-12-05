@@ -4,7 +4,7 @@
 
 *Chaque carte a une histoire. Prouvez la vôtre.*
 
-ἱστορία TCG est un jeu de cartes à collectionner physiques à l'effigie des grandes figures de l'Histoire. Les cartes rares contiennent une puce sécurisée qui prouve leur authenticité et leur propriétaire, pour échanger et revendre en confiance. Une application fait apparaître les personnages en réalité augmentée et permet de s'affronter en duel, à la même table ou en ligne.
+ἱστορία TCG est un jeu de cartes à collectionner physiques à l'effigie des grandes figures de l'Histoire. Chaque carte contient une puce sécurisée qui prouve son authenticité et identifie son propriétaire, pour échanger, revendre en confiance et signaler une carte volée. Chaque exemplaire est unique : son état, de « Neuf » à « Dégradé », est imprimé sur la carte, et ses statistiques ne se révèlent qu'au scan. Une application fait apparaître les personnages en réalité augmentée et permet de s'affronter en duel, à la même table ou en ligne.
 
 Projet de fin d'études Epitech, actuellement en **phase 1 : idéation**.
 
@@ -24,8 +24,8 @@ Projet de fin d'études Epitech, actuellement en **phase 1 : idéation**.
 │       └── job-descriptions/ # Fiches de poste pour le Mercato
 ├── assets/
 │   ├── branding/             # logo.png, banner.png, logo-icone.png
-│   └── teaser.mp4            # Vidéo teaser (1 min 56)
-└── presentations/            # pitch-t7.pdf, support de soutenance
+│   └── teaser.mp4            # Vidéo teaser (1 min 56 s)
+└── presentations/            # Support de soutenance pitch-t7.pdf (à venir)
 ```
 
 La page vitrine est publiée depuis la branche `gh-pages`.

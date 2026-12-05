@@ -34,7 +34,7 @@ Soyons honnêtes : chez Claire, il s'agit plus d'une envie que d'une douleur. Ce
 
 ## Proposition de valeur
 
-Notre concept est un jeu de cartes à collectionner physiques à l'effigie de personnages historiques, classés par catégories (écrivains, chevaliers, génies, souverains...). Les cartes contiennent une puce NFC sécurisée, conçue pour ne pas pouvoir être clonée. L'étude de faisabilité montre qu'il faudra sans doute réserver cette puce aux cartes rares, celles qui ont de la valeur, pour tenir le prix d'un booster. Une application mobile, accompagnée d'un site d'échange, offre :
+Notre concept est un jeu de cartes à collectionner physiques à l'effigie de personnages historiques, classés par catégories (écrivains, chevaliers, génies, souverains...). Chaque carte contient une puce NFC sécurisée, conçue pour ne pas pouvoir être clonée, qui porte aussi son état et ses statistiques. L'étude de faisabilité montre que ce choix impose des boosters plus petits et plus chers que ceux des jeux établis. Une application mobile, accompagnée d'un site d'échange, offre :
 
 - un **scan d'authenticité** qui confirme en quelques secondes qu'une carte est officielle ;
 - un **historique de la carte**, qui garde la trace de ses propriétaires successifs ;
@@ -44,9 +44,13 @@ Notre concept est un jeu de cartes à collectionner physiques à l'effigie de pe
 - la **réalité augmentée** : en visant sa carte, on voit le personnage apparaître et s'animer, y compris pendant les duels ;
 - un **classeur numérique** par catégories et un **mode campagne** qui fait rejouer de grands moments de l'histoire.
 
+**Chaque exemplaire est unique.** Les statistiques d'une carte ne sont pas imprimées dessus : elles ne se révèlent qu'en la scannant avec son téléphone, et deux cartes Napoléon n'ont donc pas forcément les mêmes. Chaque exemplaire reçoit à sa fabrication l'un des cinq états suivants : « Neuf », « Quasi neuf », « Patiné », « Usé » ou « Dégradé ». Cet état est imprimé sur la carte elle-même, dont l'illustration est plus ou moins marquée par le temps, et il se voit aussi sur le personnage en réalité augmentée. Les statistiques de l'exemplaire sont tirées au hasard dans une fourchette qui dépend de son état : un Napoléon « Dégradé » est moins fort qu'un Napoléon « Neuf », et ce sont bien ces statistiques qui comptent en duel. Une fois fixés, l'état et les statistiques ne changent plus jamais, puisque nos cartes n'évoluent pas avec les parties.
+
+Ce mécanisme sert directement notre promesse de confiance. Comme la valeur d'une carte ne se voit pas à l'œil nu, scanner devient un réflexe avant chaque échange, et c'est ce même scan qui vérifie l'authenticité et le propriétaire. Une contrefaçon, même parfaite à l'œil, n'a aucune statistique dans l'application et ne vaut donc rien pour qui la scanne, et l'état affiché à l'écran doit correspondre à celui imprimé sur la carte. Enfin, chaque exemplaire a sa propre valeur : un Napoléon « Neuf » sera plus recherché qu'un Napoléon « Usé », ce qui donne envie de collectionner, de comparer et d'échanger.
+
 Le bénéfice opérationnel pour Lucas est de pouvoir prouver en un scan qu'une carte est authentique et à qui elle appartient, sans passer par une gradation payante et longue, et d'échanger avec un inconnu sans risque de recevoir une contrefaçon. Une carte volée perd sa valeur de revente puisqu'elle est signalée au premier scan. En prime, sa collection physique devient jouable à distance et prend vie en réalité augmentée.
 
-Un point de lucidité : au lancement, nos cartes n'auront pas encore de valeur de revente, donc pas de contrefaçons. La confiance est ce qui rendra notre marché sain à mesure qu'il grandit, mais ce qui fera acheter les premiers boosters, ce sont la réalité augmentée, les duels et l'univers historique. Cette tension est au cœur de notre hypothèse la plus risquée (voir `feasibility.md`).
+Un point de lucidité : au lancement, nos cartes n'auront pas encore de valeur de revente, donc pas de contrefaçons. La confiance est ce qui rendra notre marché sain à mesure qu'il grandit, mais ce qui fera acheter les premiers boosters, ce sont la réalité augmentée, les duels et l'univers historique. Les états des exemplaires peuvent toutefois accélérer les choses, en rendant certaines cartes recherchées dès les premiers boosters. Cette tension est au cœur de notre hypothèse la plus risquée (voir `feasibility.md`).
 
 ## Alternatives existantes
 

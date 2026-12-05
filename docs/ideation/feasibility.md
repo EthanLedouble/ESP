@@ -26,6 +26,8 @@ Seule la troisième famille tient vraiment la promesse anti-contrefaçon. C'est 
 
 **Afficher la réalité augmentée.** Les kits natifs d'Apple et de Google (ARKit, ARCore) savent reconnaître une image et y ancrer un modèle 3D. Un moteur multiplateforme permettrait de ne développer qu'une fois pour iPhone et Android. La réalité augmentée dans le navigateur éviterait l'installation d'une appli, mais son support reste limité sur iPhone.
 
+**Attribuer un état et des statistiques à chaque exemplaire.** Chaque carte reçoit à sa fabrication l'un des cinq états (« Neuf », « Quasi neuf », « Patiné », « Usé », « Dégradé ») et des statistiques tirées au hasard dans une fourchette qui dépend de cet état. L'état est imprimé sur la carte, ce qui impose cinq variantes d'impression par personnage et une étape d'appairage : chaque puce doit être programmée avec l'état de la carte dans laquelle elle est insérée. Les statistiques, elles, ne sont pas imprimées et ne se lisent qu'au scan. Elles peuvent être conservées dans le registre central, ce qui demande une connexion pour les lire, ou inscrites dans la puce sous forme chiffrée, ce qui permet de jouer hors ligne mais limite la place disponible. Le tirage doit être impossible à prédire ou à manipuler. Un risque reste à traiter : une puce se lit à travers l'emballage, et n'importe qui pourrait scanner des boosters encore fermés pour ne garder que les meilleurs exemplaires. Pour l'éviter, l'application ne révélera rien d'une carte tant qu'elle n'aura pas été enregistrée par son premier propriétaire, et un emballage qui bloque la lecture des puces est une piste à étudier.
+
 **Jouer en ligne.** Des duels en temps réel entre deux joueurs supposent un serveur qui arbitre la partie et vérifie que chacun possède bien les cartes qu'il joue.
 
 ### Dépendances externes
@@ -36,7 +38,7 @@ Le projet dépend de plusieurs acteurs que nous ne maîtrisons pas : un fourniss
 
 Une carte de jeu standard (63 × 88 mm) est très fine. L'antenne doit s'y intégrer sans surépaisseur visible ni rigidité qui gênerait le mélange, et une carte pliée peut casser son antenne. Une partie des smartphones Android d'entrée de gamme n'a pas de NFC, ce qui exclut certains joueurs du scan. Le scan NFC et la caméra se feront en deux temps : on pose la carte pour l'identifier, puis on la vise pour la voir s'animer. Les cartes holographiques ou brillantes, très prisées des collectionneurs, peuvent gêner la reconnaissance d'image à cause des reflets.
 
-Côté sécurité, deux risques ressortent. Si les clés de chiffrement des puces fuitent, des contrefaçons pucées deviennent possibles, la gestion des clés est donc critique. Et la puce prouve que la puce est authentique, pas que la carte est en bon état : un fraudeur pourrait transplanter la puce d'une carte abîmée dans une fausse carte en parfait état. Les photos de la carte enregistrées à chaque transfert sont une piste pour limiter ce risque.
+Côté sécurité, deux risques ressortent. Si les clés de chiffrement des puces fuitent, des contrefaçons pucées deviennent possibles, la gestion des clés est donc critique. Et la puce prouve que la puce est authentique, pas que la carte est en bon état : un fraudeur pourrait transplanter la puce d'une carte abîmée dans une fausse carte en parfait état. Les photos de la carte enregistrées à chaque transfert sont une piste pour limiter ce risque. L'état imprimé aide aussi : l'application affiche l'état attendu de la carte scannée, et une puce « Dégradé » glissée dans une fausse carte imprimée « Neuf » se repère immédiatement.
 
 Enfin, chaque personnage animé en 3D représente un vrai travail de modélisation et d'animation, ce qui limite le nombre de personnages animés que nous pourrons proposer au lancement.
 
@@ -69,6 +71,8 @@ Si le jeu est conçu ou destiné à des enfants de moins de 14 ans, il relève d
 
 Les boosters aléatoires physiques sont légaux. En revanche, nous éviterons de vendre des récompenses numériques aléatoires échangeables contre de l'argent, qui pourraient tomber dans le cadre des jeux à objets numériques monétisables créé par la loi SREN de 2024. La valeur restera attachée à la carte physique.
 
+L'état et les statistiques tirés au hasard pour chaque exemplaire rapprochent un peu plus nos boosters des « loot boxes » des jeux vidéo, critiquées pour leur ressemblance avec les jeux d'argent. Nous garderons donc deux limites strictes : le hasard ne porte que sur des cartes physiques vendues en booster, et aucun nouveau tirage ne pourra jamais être acheté. Par transparence, nous publierons aussi les probabilités de chaque état.
+
 ### Personnages historiques et propriété intellectuelle
 
 En droit français, le droit à l'image s'éteint avec la personne, ce qui rend possible l'usage de figures historiques. Trois limites demeurent. Certains noms célèbres sont déposés comme marques, il faudra vérifier les bases INPI et EUIPO dans la classe des jeux et jouets. Certains pays reconnaissent des droits sur l'image d'une personne après sa mort : l'Université hébraïque de Jérusalem perçoit par exemple des redevances sur le nom et l'image d'Albert Einstein, ce qui compte si nous vendons à l'étranger. Enfin, beaucoup de portraits et de photos sont encore protégés par le droit d'auteur, donc toutes nos illustrations et modèles 3D seront des créations originales, avec une cession de droits écrite signée par chaque artiste.
@@ -95,7 +99,7 @@ Hypothèses : un booster vendu en boutique au prix public de 6 € TTC ; l'édit
 | B. 10 cartes, dont 2 rares pucées | 6 € | 2,00 € | 1,20 € | **0,80 €** |
 | C. 5 cartes, toutes pucées | 8 € | 2,67 € | 2,25 € | **0,42 €** |
 
-Pucer toutes les cartes au prix d'un booster classique n'est pas viable. Le scénario B est le plus réaliste : seules les cartes rares, celles qui ont de la valeur et qui sont contrefaites, portent une puce, et les cartes communes sont reconnues par la caméra pour la collection et les duels. La vente directe en ligne améliore fortement la marge, puisque l'éditeur garde tout le prix hors taxes moins les frais de paiement et d'expédition.
+Nous faisons le choix de pucer toutes les cartes, puisque c'est la puce qui porte l'état et les statistiques de chaque exemplaire. Le scénario B, qui ne puce que les cartes rares, n'est donc plus compatible avec le projet, et au format d'un booster classique (scénario A), ce choix fait perdre de l'argent sur chaque booster. Le scénario C, des boosters de 5 cartes toutes pucées vendus 8 €, devient notre base de travail. Sa marge reste faible et dépend fortement du prix des puces en grand volume, qu'il faudra confirmer par des devis : à 0,20 € la puce au lieu de 0,30 €, elle passerait à environ 0,92 €. L'appairage de chaque puce avec l'état de sa carte, compté ici dans le coût d'intégration, devra lui aussi être chiffré. La vente directe en ligne améliore fortement la marge, puisque l'éditeur garde tout le prix hors taxes moins les frais de paiement et d'expédition.
 
 ### Les coûts fixes du lancement
 
@@ -108,11 +112,11 @@ Pucer toutes les cartes au prix d'un booster classique n'est pas viable. Le scé
 | Lancement en boutique (tournois, lots, kits de démo) | Forfait | 10 000 € |
 | **Total** | | **40 000 €** |
 
-S'ajoute une première production, par exemple 10 000 boosters du scénario B pour environ 12 000 €, que l'on récupère au fil des ventes. En fonctionnement, l'hébergement des serveurs et des modèles 3D se chiffrerait en centaines d'euros par mois au démarrage (hypothèse), plus les comptes développeur Apple et Google. Le développement est porté par l'équipe pendant le cursus. Un vrai lancement commercial supposerait ensuite au moins deux ou trois salaires, ce qui change complètement l'échelle des montants.
+S'ajoute une première production, par exemple 10 000 boosters du scénario C pour environ 22 500 €, que l'on récupère au fil des ventes. En fonctionnement, l'hébergement des serveurs et des modèles 3D se chiffrerait en centaines d'euros par mois au démarrage (hypothèse), plus les comptes développeur Apple et Google. Le développement est porté par l'équipe pendant le cursus. Un vrai lancement commercial supposerait ensuite au moins deux ou trois salaires, ce qui change complètement l'échelle des montants.
 
 ### Le seuil de rentabilité
 
-Avec 0,80 € de marge par booster (scénario B), il faut vendre environ 50 000 boosters pour couvrir les 40 000 € de coûts fixes. Les éditions spéciales changent la donne : une carte exclusive vendue 15 € TTC en direct, avec 20 % reversés au lieu partenaire, environ 0,48 € de frais de paiement et 1 € de fabrication, rapporte environ 8,50 €. Il en faudrait environ 4 700 pour couvrir les mêmes coûts fixes.
+Avec 0,42 € de marge par booster (scénario C), il faut vendre environ 96 000 boosters pour couvrir les 40 000 € de coûts fixes, ou environ 44 000 si la puce descend à 0,20 €. Les éditions spéciales changent la donne : une carte exclusive vendue 15 € TTC en direct, avec 20 % reversés au lieu partenaire, environ 0,48 € de frais de paiement et 1 € de fabrication, rapporte environ 8,50 €. Il en faudrait environ 4 700 pour couvrir les mêmes coûts fixes.
 
 ### Financement
 
@@ -120,7 +124,9 @@ Un financement participatif (Ulule, Kickstarter) est le moyen classique de lance
 
 ### Cohérence entre les trois axes
 
-Les trois axes se tiennent mutuellement. La puce authentifiante, seule à tenir la promesse anti-contrefaçon, est aussi ce qui menace la marge, d'où le choix de ne pucer que les cartes rares. Viser d'abord les majeurs simplifie le RGPD et peut éviter les tests de conformité jouet, mais réduit le marché de départ. Les droits sur certains noms célèbres à l'étranger peuvent limiter les éditions spéciales internationales. Et le choix d'un registre centralisé plutôt que d'une blockchain nous éloigne du cadre des objets numériques monétisables tout en simplifiant la gestion des vols.
+Les trois axes se tiennent mutuellement. La puce authentifiante, seule à tenir la promesse anti-contrefaçon, est aussi ce qui menace la marge, d'où des boosters plus petits et plus chers que ceux des jeux établis. Viser d'abord les majeurs simplifie le RGPD et peut éviter les tests de conformité jouet, mais réduit le marché de départ. Les droits sur certains noms célèbres à l'étranger peuvent limiter les éditions spéciales internationales. Et le choix d'un registre centralisé plutôt que d'une blockchain nous éloigne du cadre des objets numériques monétisables tout en simplifiant la gestion des vols.
+
+Les états et les statistiques propres à chaque exemplaire renforcent aussi cette cohérence. Ils justifient de pucer toutes les cartes, même si ce choix pèse sur la marge. Ils rendent le scan indispensable avant tout échange, donc la vérification d'authenticité automatique. Et ils donnent une valeur propre à chaque exemplaire dès les premiers boosters, ce qui nourrit le marché d'échange. Ils créent en revanche un risque d'équilibrage : puisque ce sont les statistiques tirées au hasard qui comptent en duel, un écart trop grand entre un exemplaire « Neuf » et un exemplaire « Dégradé » rendrait le jeu payant pour gagner. Cet écart devra donc être dosé pour que la stratégie l'emporte sur la chance au tirage.
 
 ## 4. Notre hypothèse la plus risquée
 
@@ -135,7 +141,7 @@ Pour la tester, nous allons :
 3. Interroger des gérants de boutique sur les lancements de nouveaux jeux qui ont marché ou échoué, et sur leurs propres problèmes de vol et de contrefaçon.
 4. Mesurer l'intérêt réel via notre page vitrine, avec une liste d'attente et une intention d'achat à prix affiché.
 
-Nous fixerons nos critères de décision avant les entretiens. Si les joueurs interrogés n'ont presque jamais commencé de nouveau TCG ces deux dernières années, ou si aucun n'évoque spontanément la peur des contrefaçons et des arnaques, nous réorienterons le projet. Une piste de pivot est déjà identifiée : proposer notre système de puce et de registre de propriété comme service à des éditeurs de TCG indépendants, plutôt que de lancer notre propre jeu.
+Nos critères de décision sont fixés avant les entretiens, dans `field-evidence/guide-entretien.md`. Si moins d'un tiers des joueurs interrogés évoque spontanément une peur ou une mauvaise expérience liée aux contrefaçons et aux arnaques, ou si moins d'un quart a commencé un nouveau TCG ces deux dernières années, ou si aucun n'a jamais essayé un jeu d'un éditeur peu connu, nous réorienterons le projet. Une piste de pivot est déjà identifiée : proposer notre système de puce et de registre de propriété comme service à des éditeurs de TCG indépendants, plutôt que de lancer notre propre jeu.
 
 ## Sources
 
