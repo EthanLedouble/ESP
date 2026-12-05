@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ἱστορία TCG · Le jeu de cartes historiques connecté</title>
-<meta name="description" content="Un jeu de cartes à collectionner à l'effigie des grandes figures de l'Histoire, dont les cartes rares prouvent leur authenticité grâce à une puce. Projet de fin d'études Epitech.">
+<meta name="description" content="Un jeu de cartes à collectionner à l'effigie des grandes figures de l'Histoire, dont chaque carte prouve son authenticité grâce à une puce. Projet de fin d'études Epitech.">
 <meta property="og:title" content="ἱστορία TCG">
 <meta property="og:description" content="Chaque carte a une histoire. Prouvez la vôtre.">
-<meta property="og:image" content="assets/banner.png">
+<meta property="og:image" content="https://ethanledouble.github.io/ESP/assets/banner.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,7 +89,7 @@ section.alt { background: var(--bg2); }
 .pill { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--gold2); background: rgba(212, 166, 74, .06); }
 
 /* features */
-.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
 .feature { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; }
 .feature svg { width: 34px; height: 34px; stroke: var(--gold2); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
 .feature h3 { font-size: 15px; margin-bottom: 8px; }
@@ -176,7 +176,7 @@ footer li { margin-bottom: 4px; }
       <div class="eyebrow">Projet de fin d'études · Epitech</div>
       <h1><span class="gold-text">ἱστορία</span><span class="tcg">TCG</span></h1>
       <p class="tagline">Chaque carte a une histoire. Prouvez la vôtre.</p>
-      <p class="lead">Un jeu de cartes à collectionner à l'effigie des grandes figures de l'Histoire. Les cartes rares portent une puce impossible à cloner qui prouve leur authenticité et leur propriétaire. Et quand vous les visez avec votre téléphone, les personnages prennent vie.</p>
+      <p class="lead">Un jeu de cartes à collectionner à l'effigie des grandes figures de l'Histoire. Chaque carte porte une puce sécurisée, conçue pour résister à la copie, qui prouve son authenticité et identifie son propriétaire. Et quand vous visez une carte avec votre téléphone, son personnage prend vie.</p>
       <div class="cta">
         <a class="btn btn-gold" href="#teaser">▶ Voir le teaser</a>
         <a class="btn btn-ghost" href="#recrutement">Rejoindre l'équipe</a>
@@ -192,7 +192,7 @@ footer li { margin-bottom: 4px; }
     <h2>Deux minutes pour comprendre</h2>
     <div class="video-frame">
       <video controls preload="metadata" poster="assets/banner.png">
-        <source src="assets/teaser.mp4" type="video/mp4" onerror="teaserMissing()">
+        <source src="assets/teaser.mp4" type="video/mp4">
         Votre navigateur ne lit pas cette vidéo.
       </video>
     </div>
@@ -205,10 +205,10 @@ footer li { margin-bottom: 4px; }
     <h2>Échanger une carte, aujourd'hui, c'est un pari.</h2>
     <p class="lead">Les cartes à collectionner vivent un boom en France, et une carte rare peut valoir des centaines, parfois des milliers d'euros. Pourtant, rien sur une carte physique ne prouve qu'elle est authentique, ni qu'elle appartient vraiment à celui qui la vend. Les acheteurs n'ont que des photos, des avis et la bonne foi du vendeur.</p>
     <div class="stats">
-      <div class="stat"><b class="gold-text">+118 %</b><span>de ventes de cartes stratégiques en France, de janvier à juillet 2025</span></div>
-      <div class="stat"><b class="red">5 000 €</b><span>perdus par un collectionneur face à un vendeur affichant plus de 2 000 ventes</span></div>
-      <div class="stat"><b class="red">2 000 €</b><span>le prix de revente de coffrets dont le contenu avait été remplacé</span></div>
-      <div class="stat"><b class="red">80 000 €</b><span>de cartes volées dans une boutique en une nuit, en août 2026</span></div>
+      <div class="stat"><b class="gold-text">+118&nbsp;%</b><span>de ventes de cartes stratégiques en France, de janvier à juillet 2025</span></div>
+      <div class="stat"><b class="red">5&nbsp;000&nbsp;€</b><span>perdus par un collectionneur face à un vendeur affichant plus de 2&nbsp;000 ventes</span></div>
+      <div class="stat"><b class="red">2&nbsp;000&nbsp;€</b><span>jusqu'à ce prix pour la revente de coffrets dont le contenu avait été remplacé</span></div>
+      <div class="stat"><b class="red">80&nbsp;000&nbsp;€</b><span>de cartes volées dans une boutique en une nuit, en août 2026 (estimation)</span></div>
     </div>
     <p>Aujourd'hui, la seule preuve reconnue est la gradation par un organisme spécialisé. Elle est payante et lente, ne vaut le coup que pour les cartes chères, et ses boîtiers sont eux-mêmes contrefaits.</p>
     <p class="note">Sources en bas de page.</p>
@@ -225,13 +225,14 @@ footer li { margin-bottom: 4px; }
         <h3>Ce que nous vérifions</h3>
         <ol>
           <li>Les joueurs craignent-ils vraiment les contrefaçons et les arnaques quand ils échangent ou revendent leurs cartes ?</li>
-          <li>Sont-ils prêts à commencer un nouveau jeu de cartes, et qu'est-ce qui les décide ?</li>
+          <li>Sont-ils prêts à commencer un nouveau jeu de cartes, même d'un éditeur inconnu, et qu'est-ce qui les décide&nbsp;?</li>
           <li>Le suivi de collection et le jeu à distance sont-ils de vraies frustrations ?</li>
         </ol>
       </div>
       <div class="card">
-        <h3>Qui nous rencontrons</h3>
-        <p>Des entretiens en boutique, en tournoi et en ligne, centrés sur ce que les gens ont réellement vécu plutôt que sur notre idée. Toutes les personnes rencontrées restent anonymes.</p>
+        <h3>Qui nous allons rencontrer</h3>
+        <p>Des entretiens en boutique, en tournoi et en ligne, centrés sur ce que les gens ont réellement vécu plutôt que sur notre idée. Toutes les personnes interrogées resteront anonymes.</p>
+        <p class="note">Nos objectifs d'ici la soutenance&nbsp;:</p>
         <div class="pill-row">
           <span class="pill">12 joueurs et collectionneurs</span>
           <span class="pill">4 boutiques spécialisées</span>
@@ -239,7 +240,6 @@ footer li { margin-bottom: 4px; }
         </div>
       </div>
     </div>
-    <!-- Ajouter ici les enseignements des entretiens au fil de l'eau (sans aucune information identifiante). -->
   </div>
 </section>
 
@@ -247,11 +247,15 @@ footer li { margin-bottom: 4px; }
   <div class="wrap">
     <div class="eyebrow">La vision</div>
     <h2>Une carte physique qui porte sa propre preuve</h2>
-    <p class="lead">Les cartes rares contiennent une puce sécurisée. Une application la lit en un geste et relie chaque carte à son propriétaire. Autour, un vrai jeu : duels, réalité augmentée et grandes figures de l'Histoire.</p>
+    <p class="lead">Chaque carte contient une puce sécurisée. Une application la lit en un geste et relie chaque carte à son propriétaire. Autour, un vrai jeu : duels, réalité augmentée et grandes figures de l'Histoire.</p>
     <div class="features">
       <div class="feature">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
         <h3>Scan d'authenticité</h3><p>Un scan suffit pour savoir si une carte est officielle.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".8"/><circle cx="15.5" cy="8.5" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="8.5" cy="15.5" r=".8"/><circle cx="15.5" cy="15.5" r=".8"/></svg>
+        <h3>Chaque exemplaire est unique</h3><p>Son état, de «&nbsp;Neuf&nbsp;» à «&nbsp;Dégradé&nbsp;», est imprimé sur la carte, et ses statistiques ne se révèlent qu'au scan&nbsp;: deux Napoléon n'ont pas forcément les mêmes.</p>
       </div>
       <div class="feature">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -259,7 +263,7 @@ footer li { margin-bottom: 4px; }
       </div>
       <div class="feature">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
-        <h3>Échange sécurisé</h3><p>La propriété change de main au moment de l'échange, en face à face ou en ligne.</p>
+        <h3>Échange sécurisé</h3><p>La propriété change de mains au moment de l'échange, en face à face ou en ligne.</p>
       </div>
       <div class="feature">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3l9-16z"/><path d="M12 10v4M12 17h.01"/></svg>
@@ -295,7 +299,7 @@ footer li { margin-bottom: 4px; }
         <div>
           <span class="tag">Notre cible prioritaire</span>
           <h3>Le joueur qui échange et revend</h3>
-          <p>Il joue en boutique, ouvre des boosters et échange ses doubles. Pour se protéger, il demande des photos, vérifie les avis, privilégie la main propre. Aucune de ces parades ne prouve qu'une carte est authentique.</p>
+          <p>Il joue en boutique, ouvre des boosters et échange ses doubles. Pour se protéger, il demande des photos, vérifie les avis, privilégie la remise en main propre. Aucune de ces parades ne prouve qu'une carte est authentique.</p>
         </div>
       </div>
       <div class="card persona">
@@ -358,11 +362,11 @@ footer li { margin-bottom: 4px; }
       </div>
       <div class="card role">
         <h3>UI/UX et front</h3>
-        <p>Des parcours limpides pour scanner, vérifier, échanger et signaler un vol, et le site d'échange.</p>
+        <p>Des parcours limpides pour scanner, vérifier, échanger et signaler un vol, ainsi que le site d'échange.</p>
         <p class="req">Prérequis : avoir déjà développé une interface web et aimer parler aux utilisateurs.</p>
       </div>
     </div>
-    <a class="btn btn-gold" data-repo-path="/tree/main/docs/recruitment/job-descriptions" href="#">Lire les fiches de poste complètes</a>
+    <a class="btn btn-gold" href="https://github.com/EthanLedouble/ESP/tree/main/docs/recruitment/job-descriptions">Lire les fiches de poste complètes</a>
   </div>
 </section>
 
@@ -371,9 +375,9 @@ footer li { margin-bottom: 4px; }
     <div class="eyebrow">L'équipe</div>
     <h2>Les fondateurs</h2>
     <div class="team">
-      <div class="card member"><div class="avatar" aria-hidden="true">M</div><b>Maxence</b><span>Co-fondateur</span></div>
-      <div class="card member"><div class="avatar" aria-hidden="true">P</div><b>Pierre</b><span>Co-fondateur</span></div>
-      <div class="card member"><div class="avatar" aria-hidden="true">E</div><b>Ethan</b><span>Co-fondateur</span></div>
+      <div class="card member"><div class="avatar" aria-hidden="true">M</div><b>Maxence</b><span>Cofondateur</span></div>
+      <div class="card member"><div class="avatar" aria-hidden="true">P</div><b>Pierre</b><span>Cofondateur</span></div>
+      <div class="card member"><div class="avatar" aria-hidden="true">E</div><b>Ethan</b><span>Cofondateur</span></div>
     </div>
   </div>
 </section>
@@ -385,7 +389,7 @@ footer li { margin-bottom: 4px; }
     <p class="tagline">Chaque carte a une histoire. Prouvez la vôtre.</p>
     <div class="cta" style="justify-content:center">
       <a class="btn btn-gold" href="#recrutement">Rejoindre l'équipe</a>
-      <a class="btn btn-ghost" data-repo-path="" href="#">Voir le dépôt</a>
+      <a class="btn btn-ghost" href="https://github.com/EthanLedouble/ESP">Voir le dépôt</a>
     </div>
   </div>
 </section>
@@ -397,8 +401,8 @@ footer li { margin-bottom: 4px; }
       <summary>Sources</summary>
       <ul>
         <li><a href="https://www.yoganoel.com/blog/chiffres-marche-du-jouet-3/barometre-janvier-juillet-2025-134">Baromètre Circana, janvier à juillet 2025</a></li>
-        <li><a href="https://stephanelarue.com/arnaques-aux-cartes-pokemon-le-phenomene-descroquerie-qui-prend-de-lampleur-dans-lunivers-des-collectionneurs/">Arnaques aux cartes Pokémon, juin 2025</a></li>
-        <li><a href="https://www.brut.media/fr/articles/france/justice-faits-divers/vol-de-80-000-euros-de-cartes-de-collection-pokemon-dans-un-magasin-en-isere">Vol de 80 000 euros de cartes en Isère, Brut, août 2026</a></li>
+        <li><a href="https://stephanelarue.com/arnaques-aux-cartes-pokemon-le-phenomene-descroquerie-qui-prend-de-lampleur-dans-lunivers-des-collectionneurs/">Arnaques aux cartes Pokémon, Stéphane Larue, juin 2025</a></li>
+        <li><a href="https://www.brut.media/fr/articles/france/justice-faits-divers/vol-de-80-000-euros-de-cartes-de-collection-pokemon-dans-un-magasin-en-isere">Vol de 80&nbsp;000 euros de cartes en Isère, Brut, août 2026</a></li>
         <li><a href="https://www.cardsnpacks.com/blog/acheter-cartes-pokemon-gradees-france/">Cartes gradées et faux boîtiers, Cards'n Packs</a></li>
       </ul>
     </details>
@@ -406,18 +410,6 @@ footer li { margin-bottom: 4px; }
 </footer>
 
 <script>
-/* Adresse du dépôt GitHub : à renseigner une fois le dépôt créé. */
-const REPO_URL = "https://github.com/EthanLedouble/ESP";
-
-/* Tant que teaser.mp4 n'est pas en ligne, on affiche la bannière à la place de la vidéo. */
-function teaserMissing() {
-  const f = document.querySelector('.video-frame');
-  f.innerHTML = '<img src="assets/banner.png" alt="ἱστορία TCG" style="width:100%;height:100%;object-fit:contain"><p style="position:absolute;bottom:14px;left:0;right:0;text-align:center;margin:0;color:#9ea2b0;font-size:15px">Le teaser arrive très bientôt sur cette page.</p>';
-  f.style.position = 'relative';
-}
-
-document.querySelectorAll('[data-repo-path]').forEach(a => { a.href = REPO_URL + a.dataset.repoPath; });
-
 /* Braises animées dans le haut de page */
 (() => {
   const cv = document.getElementById('embers');
