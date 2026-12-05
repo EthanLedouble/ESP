@@ -1,6 +1,6 @@
 # Étude de faisabilité
 
-*Jeu de cartes historiques connecté, ἱστορία TCG. Version de travail du 23 octobre 2026.*
+*Jeu de cartes historiques connecté, ἱστορία TCG. Version de travail du 5 décembre 2026.*
 
 > Conformément au sujet, nous ne choisissons ici aucune technologie. Nous décrivons ce que le problème impose à toute solution et nous comparons les options qu'il laisse ouvertes. Le choix reviendra à la phase 2. Tous les chiffres reposent sur des hypothèses énoncées explicitement, à affiner avec des devis et nos entretiens.
 
@@ -40,7 +40,7 @@ Une carte de jeu standard (63 × 88 mm) est très fine. L'antenne doit s'y inté
 
 Côté sécurité, deux risques ressortent. Si les clés de chiffrement des puces fuitent, des contrefaçons pucées deviennent possibles, la gestion des clés est donc critique. Et la puce prouve que la puce est authentique, pas que la carte est en bon état : un fraudeur pourrait transplanter la puce d'une carte abîmée dans une fausse carte en parfait état. Les photos de la carte enregistrées à chaque transfert sont une piste pour limiter ce risque. L'état imprimé aide aussi : l'application affiche l'état attendu de la carte scannée, et une puce « Dégradé » glissée dans une fausse carte imprimée « Neuf » se repère immédiatement.
 
-Enfin, chaque personnage animé en 3D représente un vrai travail de modélisation et d'animation, ce qui limite le nombre de personnages animés que nous pourrons proposer au lancement.
+Enfin, chaque personnage animé en 3D représente un vrai travail de modélisation et d'animation, d'autant que son état doit aussi se voir sur le modèle, ce qui limite le nombre de personnages animés que nous pourrons proposer au lancement.
 
 ## 2. Faisabilité légale et réglementaire
 
@@ -91,7 +91,7 @@ Le projet gagnerait de l'argent de deux façons : la vente de boosters, en bouti
 
 ### Le coût d'un booster
 
-Hypothèses : un booster vendu en boutique au prix public de 6 € TTC ; l'éditeur touche environ 40 % du prix hors taxes, le reste allant au distributeur et à la boutique ; une carte classique coûte 0,03 € à imprimer en grand volume ; une puce authentifiante coûte 0,30 € en grand volume, plus 0,10 € pour l'intégrer et la tester ; l'emballage coûte 0,10 €.
+Hypothèses : un booster vendu en boutique au prix public de 6 € TTC, ou 8 € pour le format réduit du scénario C ; l'éditeur touche environ 40 % du prix hors taxes, le reste allant au distributeur et à la boutique ; une carte classique coûte 0,03 € à imprimer en grand volume ; une puce authentifiante coûte 0,30 € en grand volume, plus 0,10 € pour l'intégrer et la tester ; l'emballage coûte 0,10 €.
 
 | Scénario | Prix public TTC | Recette éditeur | Coût de fabrication | Marge par booster |
 |---|---|---|---|---|
@@ -105,8 +105,8 @@ Nous faisons le choix de pucer toutes les cartes, puisque c'est la puce qui port
 
 | Poste | Hypothèse | Ordre de grandeur |
 |---|---|---|
-| Illustrations | 40 personnages à 300 € | 12 000 € |
-| Personnages animés en 3D | 10 personnages à 1 000 € | 10 000 € |
+| Illustrations | 40 personnages à 300 €, les cinq états obtenus par des calques d'usure communs | 12 000 € |
+| Personnages animés en 3D | 10 personnages à 1 000 €, variantes d'état comprises | 10 000 € |
 | Conseil juridique (marques, CGU, RGPD) | Forfait | 5 000 € |
 | Tests de conformité jouet | Si le jeu vise les moins de 14 ans | 3 000 € |
 | Lancement en boutique (tournois, lots, kits de démo) | Forfait | 10 000 € |

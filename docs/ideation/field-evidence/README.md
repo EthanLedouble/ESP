@@ -6,7 +6,7 @@ Ce dossier rassemble nos entretiens et observations, une fiche par rencontre, su
 
 ## Règles de confidentialité
 
-Toutes les personnes rencontrées ont donné leur accord éclairé, y compris pour être contactées par le jury. Leurs coordonnées et les preuves de consentement sont conservées hors de ce dépôt. Aucune fiche ne contient de nom, de pseudo, de nom de boutique ou d'organisation, ni de détail qui permettrait de les identifier.
+Chaque personne rencontrée donne son accord éclairé avant l'entretien, y compris pour être contactée par le jury, et nous n'interrogeons que des personnes majeures. Les coordonnées et les preuves de consentement sont conservées hors de ce dépôt. Aucune fiche ne contient de nom, de pseudo, de nom de boutique, d'organisation ou de serveur Discord, ni de ville précise ou d'autre détail qui permettrait d'identifier quelqu'un.
 
 ## Index des fiches
 

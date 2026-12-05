@@ -17,7 +17,7 @@ Chaque fiche distingue les **prérequis indispensables** des **compétences qui 
 
 ## Pourquoi nous rejoindre
 
-ἱστορία TCG est un jeu de cartes à collectionner physiques à l'effigie de personnages historiques. Chaque carte contient une puce sécurisée qui prouve son authenticité et identifie son propriétaire, et une application fait apparaître les personnages en réalité augmentée et permet de s'affronter en duel, à la même table ou en ligne.
+ἱστορία TCG est un jeu de cartes à collectionner physiques à l'effigie de personnages historiques. Chaque carte contient une puce sécurisée qui prouve son authenticité et identifie son propriétaire, et chaque exemplaire est unique, avec son propre état et ses propres statistiques. Une application fait apparaître les personnages en réalité augmentée et permet de s'affronter en duel, à la même table ou en ligne.
 
 C'est un projet rare dans un cursus : il touche à la fois à un objet physique, à la sécurité, à la 3D, au jeu et à une vraie communauté de joueurs. Et aucune technologie n'est encore choisie. Le choix des technos se fera en phase 2, avec vous.
 

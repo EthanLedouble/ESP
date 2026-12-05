@@ -1,6 +1,6 @@
 # Cadrage du projet
 
-*Jeu de cartes historiques connecté, ἱστορία TCG. Version de travail du 23 octobre 2026.*
+*Jeu de cartes historiques connecté, ἱστορία TCG. Version de travail du 5 décembre 2026.*
 
 > Ce document part de nos discussions informelles avec des joueurs et de cas publics documentés. Les points marqués **[à valider terrain]** seront confirmés ou corrigés par les entretiens et observations consignés dans `docs/ideation/field-evidence/`, référencés ici sous la forme `[FE-xx]`.
 

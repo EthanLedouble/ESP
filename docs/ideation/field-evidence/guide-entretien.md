@@ -48,7 +48,7 @@ D'ici la soutenance, nous visons au moins 12 joueurs ou collectionneurs, 4 géra
 
 **Collection et jeu à distance**
 - Comment tu sais ce que tu as dans ta collection et ce qu'elle vaut ?
-- Tu as déjà acheté, échangé ou revendu un objet dont la valeur dépend de son état ou d'une caractéristique tirée au hasard, comme un objet de jeu vidéo plus ou moins usé, une carte gradée ou une édition rare ? Raconte la dernière fois : comment tu as vérifié cet état, et combien il a pesé dans le prix.
+- Tu as déjà acheté, échangé ou revendu un objet dont la valeur dépend de son état ou d'une caractéristique tirée au hasard, comme un skin de jeu vidéo plus ou moins usé, une carte gradée ou une édition rare ? Raconte la dernière fois : comment tu as vérifié cet état, et combien il a pesé dans le prix.
 - La dernière fois que tu as voulu jouer avec quelqu'un qui n'était pas à côté de toi, comment tu as fait ?
 - Tu joues aussi en ligne, sur un jeu numérique ? Qu'est-ce que ça t'apporte, et qu'est-ce qui te manque, par rapport aux cartes physiques ?
 
