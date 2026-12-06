@@ -25,7 +25,7 @@ Projet de fin d'études Epitech, actuellement en **phase 1 : idéation**.
 ├── assets/
 │   ├── branding/             # logo.png, banner.png, logo-icone.png
 │   └── teaser.mp4            # Vidéo teaser (1 min 56 s)
-└── presentations/            # Support de soutenance pitch-t7.pdf (à venir)
+└── presentations/            # Support de soutenance pitch-t7.pdf
 ```
 
 La page vitrine est publiée depuis la branche `gh-pages`.
@@ -40,7 +40,7 @@ La page vitrine est publiée depuis la branche `gh-pages`.
 - [ ] Entretiens terrain et fiches `field-evidence`
 - [ ] Version finale de `framing.md` et `feasibility.md`
 - [ ] Inscription sur la plateforme Innovation
-- [ ] Support de soutenance `pitch-t7.pdf`
+- [x] Support de soutenance `pitch-t7.pdf`
 
 ## Confidentialité
 
